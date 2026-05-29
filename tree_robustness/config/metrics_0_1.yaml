@@ -1,0 +1,13 @@
+# rset_config:
+  
+
+metrics:
+  flags:
+    - train_eval
+    - test_eval
+    - kantch_evasion_attack
+
+  params:
+    kantch_evasion_attack:
+      epsilon: 0.1
+      order: .inf

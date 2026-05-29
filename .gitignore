@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Experiment outputs
+out/
+results/
+saved_models/
+figures/
+datasets/
+data/
+*.csv
+experiment_results.json
+*.pkl
+*.joblib
+
+# Model checkpoints
+log_*/
+rashomon_cache/
+
+# SLURM logs
+logs/
+*.out
+*.err
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Logs
+*.log
+*.safetensors
+
+# Shell scripts
+*.sh

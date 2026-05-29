@@ -1,0 +1,20 @@
+# Core scientific stack
+numpy>=2.0
+pandas>=2.0
+scikit-learn>=1.5
+scipy>=1.10
+matplotlib>=3.8
+seaborn>=0.13
+tqdm>=4.60
+PyYAML>=6.0
+
+# Tree-based experiments (kl_div_synthetic_simulation/, reconstruction/, robustness_tree/)
+treefarms>=0.2.4
+gosdt>=1.0.4
+ortools>=9.12
+gmpy2>=2.2
+
+# Neural network experiments (robustness_nn/, rob_priv_nn/)
+torch>=2.0
+torchvision>=0.15
+adversarial-robustness-toolbox>=1.17

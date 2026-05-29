@@ -1,0 +1,32 @@
+# rset_config:
+  
+
+metrics:
+  flags:
+    - train_eval
+    - test_eval
+    - kantch_evasion_attack
+    # - noise_perturbation
+    # - membership_inference_label_only_unsupervised_attack
+    # - membership_inference_label_only_supervised_attack
+    # - membership_inference_rule_based_attack
+    # - membership_inference_shadow_model_attack
+    # - fairness_evaluation
+
+  params:
+    kantch_evasion_attack:
+      epsilon: 0.3
+      order: .inf
+
+    noise_perturbation:
+      mean: [0.9]
+      std: [0.1]
+      num_trails: 500
+      shifts: [[0, False], [-0.2, False], [-0.1, False], [0.1, False], [0.05, True]] # [delta, resample]
+
+    membership_inference:
+      train_size: [1000]
+      test_size: [1000]
+      eval_size: [500]
+      balanced: [True]
+      verbose: False
