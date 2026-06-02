@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Double-Edged Nature of the Rashomon Set</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --accent: #2563eb;
+    --text: #0f172a;
+    --muted: #64748b;
+    --light: #f8fafc;
+    --border: #e2e8f0;
+    --positive: #059669;
+    --negative: #dc2626;
+  }
+
+  .reveal {
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-size: 26px;
+    color: var(--text);
+  }
+  .reveal h1, .reveal h2, .reveal h3 {
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.04em;
+  }
+  .reveal h1 { font-size: 2.4em; line-height: 1.1; }
+  .reveal h2 { font-size: 1.6em; margin-bottom: 0.6em; line-height: 1.2; }
+  .reveal h3 { font-size: 0.7em; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.4em; }
+
+  .reveal .slide-number { font-size: 11px; color: var(--muted); }
+  .reveal p { line-height: 1.6; }
+
+  .reveal .slides section {
+    padding: 2.5em 3.5em;
+    text-align: left;
+    box-sizing: border-box;
+    display: flex !important;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  .supporting {
+    font-size: 0.72em;
+    color: var(--muted);
+    margin-top: 1em;
+    line-height: 1.7;
+    max-width: 80%;
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  .split-wide {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .reveal table {
+    font-size: 0.65em;
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .reveal table th {
+    font-weight: 700;
+    text-align: left;
+    padding: 0.7em 0.8em;
+    border-bottom: 2px solid var(--text);
+  }
+  .reveal table td {
+    padding: 0.7em 0.8em;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .callout {
+    border-left: 3px solid var(--accent);
+    padding: 0.6em 1.2em;
+    margin: 1.2em 0;
+    font-size: 0.75em;
+    color: var(--text);
+  }
+
+  .diagram { text-align: center; margin: 0; }
+  .diagram svg { max-width: 100%; height: auto; }
+
+  .footnote {
+    margin-top: auto;
+    font-size: 0.5em;
+    color: var(--muted);
+    line-height: 1.6;
+    border-top: 1px solid var(--border);
+    padding-top: 0.5em;
+  }
+
+  .prop-list {
+    padding-left: 1.2em;
+    font-size: 0.78em;
+    line-height: 2.2;
+  }
+  .prop-list li.pos { color: var(--positive); }
+  .prop-list li.neg { color: var(--negative); }
+
+  .title-slide {
+    text-align: center !important;
+    justify-content: center !important;
+    align-items: center !important;
+    height: 100%;
+  }
+  .title-slide h3 {
+    margin-bottom: 1.2em;
+  }
+  .title-slide h1 {
+    font-size: 2.2em;
+    margin-bottom: 0;
+  }
+  .title-subtitle {
+    font-size: 1.1em;
+    color: var(--muted);
+    font-weight: 400;
+    margin-top: 0.1em;
+    margin-bottom: 1.8em;
+  }
+  .authors-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6em 3em;
+    font-size: 0.72em;
+    text-align: left;
+  }
+  .author-item {
+    display: flex;
+    align-items: center;
+    gap: 0.7em;
+  }
+  .author-item img {
+    height: 26px;
+    width: auto;
+    opacity: 0.85;
+  }
+  .end-slide { text-align: center !important; display: flex; flex-direction: column; justify-content: center; }
+
+  .logo-row {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    margin-top: 1.5em;
+  }
+  .logo-row img {
+    height: 40px;
+    width: auto;
+    opacity: 0.85;
+  }
+
+  .keyword-pill {
+    display: inline-block;
+    padding: 0.3em 0.8em;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 1.1em;
+  }
+  .keyword-pill.robustness { background: #ecfdf5; color: var(--positive); border: 2px solid var(--positive); }
+  .keyword-pill.stability { background: #eff6ff; color: var(--accent); border: 2px solid var(--accent); }
+  .keyword-pill.privacy { background: #fef2f2; color: var(--negative); border: 2px solid var(--negative); }
+
+  /* Fragment fade-in */
+  .reveal .fragment.fade-in { opacity: 0; transition: opacity 0.3s; }
+  .reveal .fragment.fade-in.visible { opacity: 1; }
+  /* SVG fragments: always visible in static render, reveal.js handles animation via inline styles */
+  .reveal svg .fragment.fade-in { opacity: 0; }
+  .reveal svg .fragment.fade-in.visible { opacity: 1; }
+
+  /* Print/export: show all fragments */
+  @media print {
+    .reveal .fragment { opacity: 1 !important; visibility: visible !important; }
+  }
+  .print-pdf .reveal .fragment { opacity: 1 !important; visibility: visible !important; }
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- SLIDE 1: Title -->
+<section class="title-slide">
+  <h3>ICML 2026 &nbsp;·&nbsp; Spotlight</h3>
+  <h1>The <span style="color:var(--negative);">Double-Edged</span> Nature of the <span style="color:var(--positive);">Rashomon Set</span></h1>
+  <p class="title-subtitle">for Trustworthy Machine Learning</p>
+  <div class="authors-grid">
+    <span class="author-item"><img src="Duke.png" alt="Duke"><span><strong>Ethan Hsu</strong> &nbsp;<span style="color:var(--muted);">Duke University</span></span></span>
+    <span class="author-item"><img src="MIT.png" alt="MIT"><span><strong>Harry Chen</strong> &nbsp;<span style="color:var(--muted);">MIT</span></span></span>
+    <span class="author-item"><img src="UNC.png" alt="UNC"><span><strong>Chudi Zhong</strong> &nbsp;<span style="color:var(--muted);">UNC Chapel Hill</span></span></span>
+    <span class="author-item"><img src="Rutgers.svg" alt="Rutgers"><span><strong>Lesia Semenova</strong> &nbsp;<span style="color:var(--muted);">Rutgers University</span></span></span>
+  </div>
+</section>
+
+<!-- SLIDE 2: Rashomon sets are everywhere -->
+<section>
+  <h2>Rashomon sets are everywhere in practice</h2>
+  <div class="split-wide" style="grid-template-columns: 1.2fr 0.8fr; gap: 2.5rem;">
+    <div>
+      <p style="font-size:0.85em; line-height:1.8; margin-top:0.5em;">For many real-world problems, there exist <strong>many models with near-optimal performance</strong>. This collection is called the <em>Rashomon set</em>.<sup>1</sup></p>
+      <p style="font-size:0.85em; line-height:1.8; margin-top:1em;">Algorithms now enumerate these sets for trees, GAMs, neural networks, and more.<sup>2</sup></p>
+      <p style="font-size:0.85em; line-height:1.8; margin-top:1em;">Prior work selects one good model from the set and studies <strong>trustworthiness</strong> of individual models.<sup>3</sup></p>
+    </div>
+    <div class="diagram" style="min-width:320px;">
+      <svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
+        <!-- Hypothesis space (large rectangle) -->
+        <rect x="10" y="10" width="300" height="300" rx="8" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <text x="160" y="30" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="Inter, sans-serif">Hypothesis Space</text>
+        <!-- Rashomon set (irregular blob) -->
+        <path d="M 100 130 C 80 100, 140 70, 190 80 C 240 90, 270 130, 260 170 C 250 210, 230 240, 190 250 C 150 260, 100 240, 85 210 C 70 180, 80 150, 100 130 Z" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" opacity="0.9"/>
+        <text x="170" y="280" text-anchor="middle" font-size="15" fill="#2563eb" font-family="Inter, sans-serif" font-weight="700">Rashomon Set</text>
+        <text x="170" y="298" text-anchor="middle" font-size="11" fill="#64748b" font-family="Inter, sans-serif">(all near-optimal models)</text>
+        <!-- Models inside -->
+        <circle cx="160" cy="130" r="8" fill="#dc2626" opacity="0.9"/>
+        <text x="160" y="118" text-anchor="middle" font-size="10" fill="#dc2626" font-family="Inter, sans-serif" font-weight="600">optimal</text>
+        <circle cx="110" cy="175" r="6" fill="#059669" opacity="0.8"/>
+        <text x="110" y="195" text-anchor="middle" font-size="10" fill="#059669" font-family="Inter, sans-serif">fairer</text>
+        <circle cx="215" cy="150" r="4" fill="#94a3b8"/>
+        <circle cx="135" cy="220" r="6" fill="#7c3aed" opacity="0.8"/>
+        <text x="135" y="240" text-anchor="middle" font-size="10" fill="#7c3aed" font-family="Inter, sans-serif">sparser</text>
+        <circle cx="200" cy="210" r="6" fill="#d97706" opacity="0.8"/>
+        <text x="200" y="230" text-anchor="middle" font-size="10" fill="#d97706" font-family="Inter, sans-serif">private</text>
+        <circle cx="175" cy="175" r="4" fill="#94a3b8"/>
+        <circle cx="135" cy="145" r="4" fill="#94a3b8"/>
+        <circle cx="195" cy="120" r="4" fill="#94a3b8"/>
+        <circle cx="230" cy="165" r="4" fill="#94a3b8"/>
+        <circle cx="110" cy="200" r="4" fill="#94a3b8"/>
+        <circle cx="180" cy="225" r="4" fill="#94a3b8"/>
+        <circle cx="155" cy="155" r="3" fill="#94a3b8"/>
+        <circle cx="220" cy="210" r="3" fill="#94a3b8"/>
+        <!-- Models outside (not in Rashomon set) -->
+        <circle cx="40" cy="50" r="3" fill="#e2e8f0"/>
+        <circle cx="280" cy="40" r="3" fill="#e2e8f0"/>
+        <circle cx="30" cy="280" r="3" fill="#e2e8f0"/>
+        <circle cx="270" cy="280" r="3" fill="#e2e8f0"/>
+        <circle cx="50" cy="160" r="3" fill="#e2e8f0"/>
+      </svg>
+    </div>
+  </div>
+  <div class="footnote">
+    <sup>1</sup> Rudin et al. "Amazing Things Come from Having Many Good Models." ICML, 2024.<br>
+    <sup>2</sup> Xin et al. "Exploring the Whole Rashomon Set of Sparse Decision Trees." NeurIPS, 2022; Zhong et al. "Exploring and Interacting with the Set of Good Sparse GAMs." NeurIPS, 2023; Hsu et al. "Dropout-based Rashomon Set Exploration." ICLR, 2024.<br>
+    <sup>3</sup> Hsu et al. "The Rashomon Set Has It All: Analyzing Trustworthiness of Trees under Multiplicity." NeurIPS, 2026.
+  </div>
+</section>
+
+<!-- SLIDE 3: Policy Object -->
+<section>
+  <h2>The Rashomon set is a policy object</h2>
+  <div style="margin-top:0.8em; font-size:0.78em; line-height:1.8;">
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:2.5rem; margin-top:0.5em; align-items:center;">
+      <div>
+        <p style="margin-bottom:1.2em;">Pipelines already generate many near-optimal models (hyperparameter sweeps, random seeds, fairness constraints, model search).</p>
+        <h3 style="color:var(--muted); font-size:0.85em; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:0.5em;">The set is being used to</h3>
+        <ul style="padding-left:1.2em; line-height:2.4;">
+          <li>Compare and stress-test models before deployment</li>
+          <li>Query for fairness and robustness guarantees</li>
+          <li>Disclose to regulators as due diligence</li>
+        </ul>
+        <p style="margin-top:1em; font-style:italic; color:var(--muted);">Most studies focus on one or a few good models.</p>
+      </div>
+      <div style="text-align:center; background:var(--light); border:2px solid var(--accent); border-radius:12px; padding:2em 1.5em;">
+        <h3 style="color:var(--accent); font-size:0.85em; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:0.5em;">Our contribution</h3>
+        <p style="font-size:1.1em; font-weight:700; color:var(--text); margin-bottom:1.2em;">We study how the <span style="color:var(--accent);">entire set</span> behaves</p>
+        <div style="display:flex; flex-direction:column; gap:0.7em; align-items:center;">
+          <span class="keyword-pill robustness">Robustness</span>
+          <span class="keyword-pill stability">Stability</span>
+          <span class="keyword-pill privacy">Privacy</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 4: Double-Edged Nature (simplified) -->
+<section>
+  <h2>The Rashomon set's diversity is double-edged</h2>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:2.5rem; margin-top:1.5em;">
+    <div style="border-left:4px solid var(--positive); padding:1.2em 1.5em; background:#f0fdf4; border-radius:0 6px 6px 0;">
+      <h3 style="color:var(--positive); font-size:0.9em; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:0.3em;">Opportunity</h3>
+      <p style="font-size:0.85em; font-weight:600; color:var(--positive); margin-bottom:0.8em;">Diversity helps robustness.</p>
+      <p style="font-size:0.75em; line-height:1.8;">Models that disagree on attacked points block adversarial transferability. We can switch to a robust alternative without retraining.</p>
+    </div>
+    <div style="border-left:4px solid var(--negative); padding:1.2em 1.5em; background:#fef2f2; border-radius:0 6px 6px 0;">
+      <h3 style="color:var(--negative); font-size:0.9em; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:0.3em;">Risk</h3>
+      <p style="font-size:0.85em; font-weight:600; color:var(--negative); margin-bottom:0.8em;">Diversity hurts privacy.</p>
+      <p style="font-size:0.75em; line-height:1.8;">Each released model is a new "view" of the training data. Together, diverse models reconstruct the underlying data distribution.</p>
+    </div>
+  </div>
+  <div class="callout" style="margin-top:2em; font-size:0.82em; border-left-color:var(--text);">
+    <strong>Core trade-off:</strong> more diversity in the set → stronger robustness, but also more privacy leakage.
+  </div>
+</section>
+
+<!-- SLIDE 5: The Mechanism - Releasing Models -->
+<section>
+  <h2>Our setting: releasing models from the Rashomon set</h2>
+  <div class="split" style="margin-top:0.5em; gap:2.5rem; grid-template-columns: 1.1fr 0.9fr;">
+    <div style="font-size:0.75em; line-height:1.9;">
+      <p>An organization trains many near-optimal models and <strong>releases a subset</strong> for transparency, auditing, or deployment.</p>
+      <p style="margin-top:1em;">An adversary attacks the currently deployed model.</p>
+      <p style="margin-top:1em;">Rather than retrain from scratch, the organization <strong style="color:var(--positive);">switches to a different model</strong> in the released set.</p>
+      <div style="margin-top:1.5em; border-top:1px solid var(--border); padding-top:1em;">
+        <p style="font-weight:600; margin-bottom:0.5em;">This raises two questions:</p>
+        <ul style="padding-left:1.2em; line-height:2.2;">
+          <li style="color:var(--positive);"><strong>Robustness:</strong> does switching help defend against attacks?</li>
+          <li style="color:var(--negative);"><strong>Privacy:</strong> does releasing many models leak training data?</li>
+        </ul>
+      </div>
+    </div>
+    <div class="diagram">
+      <svg viewBox="0 0 320 280" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrowred2" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#dc2626"/>
+          </marker>
+          <marker id="arrowgreen2" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#059669"/>
+          </marker>
+        </defs>
+        <!-- Hypothesis space -->
+        <rect x="10" y="10" width="300" height="260" rx="8" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <text x="160" y="28" text-anchor="middle" font-size="10" fill="#94a3b8" font-family="Inter, sans-serif">Hypothesis Space</text>
+        <!-- Rashomon set (irregular blob, same style as slide 2) -->
+        <path d="M 90 100 C 75 75, 130 55, 175 60 C 220 65, 250 95, 245 130 C 240 165, 220 190, 185 200 C 150 210, 100 195, 85 170 C 70 145, 70 120, 90 100 Z" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" opacity="0.9"/>
+        <text x="165" y="225" text-anchor="middle" font-size="11" fill="#2563eb" font-family="Inter, sans-serif" font-weight="600">Rashomon Set</text>
+        <!-- Background models -->
+        <circle cx="130" cy="150" r="5" fill="#94a3b8"/>
+        <circle cx="160" cy="170" r="5" fill="#94a3b8"/>
+        <circle cx="200" cy="140" r="5" fill="#94a3b8"/>
+        <circle cx="110" cy="130" r="5" fill="#94a3b8"/>
+        <circle cx="185" cy="175" r="5" fill="#94a3b8"/>
+        <circle cx="220" cy="120" r="4" fill="#94a3b8"/>
+        <circle cx="145" cy="185" r="4" fill="#94a3b8"/>
+        <!-- Deployed model -->
+        <circle cx="130" cy="95" r="16" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+        <text x="130" y="100" text-anchor="middle" font-size="12" font-family="Inter, sans-serif" font-weight="700" fill="#2563eb">f</text>
+        <text x="130" y="118" text-anchor="middle" font-size="9" fill="#2563eb" font-family="Inter, sans-serif">deployed</text>
+        <!-- Step 2: Attack (fragment) -->
+        <g class="fragment fade-in" data-fragment-index="1">
+          <line x1="35" y1="52" x2="114" y2="85" stroke="#dc2626" stroke-width="2" marker-end="url(#arrowred2)"/>
+          <text x="28" y="44" font-size="11" font-family="Inter, sans-serif" fill="#dc2626" font-weight="600">attack</text>
+          <line x1="119" y1="84" x2="141" y2="106" stroke="#dc2626" stroke-width="2.5" opacity="0.7"/>
+          <line x1="141" y1="84" x2="119" y2="106" stroke="#dc2626" stroke-width="2.5" opacity="0.7"/>
+        </g>
+        <!-- Step 3: Switch (fragment) -->
+        <g class="fragment fade-in" data-fragment-index="2">
+          <circle cx="210" cy="160" r="16" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+          <text x="210" y="165" text-anchor="middle" font-size="12" font-family="Inter, sans-serif" font-weight="700" fill="#059669">f'</text>
+          <path d="M 144 106 C 165 135, 185 150, 194 155" fill="none" stroke="#059669" stroke-width="2.5" stroke-dasharray="5 3" marker-end="url(#arrowgreen2)"/>
+          <text x="175" y="125" font-size="11" font-family="Inter, sans-serif" fill="#059669" font-weight="600">switch</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+<section>
+  <h2>Reactive robustness</h2>
+  <div style="font-size:0.75em; line-height:1.8; max-width:90%; margin-top:0.5em;">
+    <p>Why does switching work? Adversarial vulnerability only transfers to models that make <em>similar predictions</em>:</p>
+    <div class="callout" style="margin-top:1em; font-size:1.05em; border-left-color:var(--positive); padding:0.6em 1.2em;">
+      Loss(new model) &nbsp;≥&nbsp; Loss(attacked model) &nbsp;−&nbsp; <strong>diversity</strong>(new, attacked)<br>
+      <span style="color:var(--muted); font-size:0.8em;">More diversity between models → attack does not transfer → new model escapes the vulnerability.</span>
+    </div>
+    <p style="margin-top:1.5em;">We formalize this for <strong>two diversity mechanisms:</strong></p>
+    <ul style="padding-left:1.2em; line-height:2.4; margin-top:0.3em;">
+      <li><strong>0-1 loss spaces</strong> (trees, rule lists): diversity = prediction disagreement</li>
+      <li><strong>Linear models</strong> (Thm 5.1): diversity = angle between weight vectors</li>
+    </ul>
+    <p style="margin-top:1.2em; color:var(--muted); font-size:0.9em;">In both cases: if the Rashomon set is diverse enough, some models are robust to any given attack.</p>
+  </div>
+</section>
+
+<!-- SLIDE 6: Privacy Leakage -->
+<section>
+  <h2>Privacy leakage scales with diversity</h2>
+  <div style="font-size:0.72em; line-height:1.7; max-width:90%; margin-top:0.5em;">
+    <p>Releasing multiple models from the Rashomon set compounds information leakage. Each model reveals a partial "view" of the training data. Together, they approximate the true data distribution.</p>
+    <div class="callout" style="margin-top:1.2em; font-size:1.05em; border-left-color:var(--negative); padding:0.6em 1.2em;">
+      Distributional privacy &nbsp;≤&nbsp; <span style="display:inline-block; text-align:center; vertical-align:middle;"><span style="display:block; border-bottom:1px solid var(--text); padding:0 0.3em 0.15em;">bias² + prediction variance × <span style="display:inline-block; text-align:center; vertical-align:middle;"><span style="display:block; border-bottom:1px solid var(--text); padding:0 0.2em 0.1em;"><strong>N − m</strong></span><span style="display:block; padding:0.1em 0.2em 0;"><strong>m</strong></span></span></span><span style="display:block; padding:0.15em 0.3em 0;">prediction range</span></span><br>
+      <span style="color:var(--muted); font-size:0.8em;"><strong>m</strong> = models released, N = total in set. As m increases, bound shrinks → more privacy leakage.</span>
+    </div>
+    <p style="margin-top:1.2em;"><strong>Intuition:</strong> more released models → adversary averages them into a better estimate of the true data distribution.</p>
+  </div>
+</section>
+
+<!-- SLIDE 7: Experiments / Trade-off -->
+<section>
+  <h2>Experiments confirm the trade-off</h2>
+  <div class="split" style="margin-top:0.5em;">
+    <div style="font-size:0.75em; line-height:1.9;">
+      <p>We use <strong>TreeFARMS</strong> to enumerate sparse decision trees, sampled at evenly spaced diversity levels.</p>
+      <ul class="prop-list" style="margin-top:0.8em;">
+        <li class="pos">More models → higher reactive robustness (can switch to robust alternative)</li>
+        <li class="neg">More models → lower reconstruction error (more privacy leakage)</li>
+      </ul>
+      <div class="callout" style="margin-top:1.5em; border-left-color:var(--text);">
+        <strong>Core trade-off:</strong> the same diversity that enables robustness also amplifies privacy risk.
+      </div>
+      <p style="margin-top:1em; color:var(--muted); font-size:0.9em;">Reconstruction attack<sup>†</sup> confirms privacy leakage empirically.</p>
+      <p style="margin-top:0.5em; color:var(--muted); font-size:0.9em;">Similar trends on MLPs with membership attack<sup>‡</sup> (Section 6).</p>
+    </div>
+    <div>
+      <img src="fig1.jpg" alt="Robustness-privacy trade-off plot" style="max-height: 360px; width: auto; border-radius: 4px;">
+      <p style="font-size:0.6em; margin-top:0.6em; line-height:1.6;"><span style="color:var(--negative);">← more information leakage</span> &nbsp;&nbsp;|&nbsp;&nbsp; <span style="color:var(--positive);">↑ more reactive robustness</span></p>
+    </div>
+  </div>
+  <div class="footnote">
+    <sup>†</sup> Ferry et al. "Trained Random Forests Completely Reveal Your Dataset." ICML, 2024. &nbsp; <sup>‡</sup> Yeom et al. "Privacy Risk in Machine Learning: Analyzing the Connection to Overfitting." IEEE CSF, 2018.
+  </div>
+</section>
+
+<!-- SLIDE 8: What else is in the paper -->
+<section>
+  <h2>Our paper covers more</h2>
+  <table style="margin-top:0.5em; font-size:0.72em;">
+    <tr><th>Topic</th><th>Result</th><th>Section</th></tr>
+    <tr><td><strong>Single-model vulnerability</strong></td><td>Rule lists have adversarial error growing with class balance</td><td>§4</td></tr>
+    <tr><td><strong>Single-model privacy</strong></td><td>Sparsity controls mutual information leakage</td><td>§4</td></tr>
+    <tr><td><strong>Set-level stability</strong></td><td>Rashomon set is robust under small distribution shifts</td><td>§5.2</td></tr>
+    <tr><td><strong>Neighboring datasets</strong></td><td>Rashomon sets on similar data are nearly identical</td><td>§5.2</td></tr>
+    <tr><td><strong>Ensemble robustness</strong></td><td>Diverse ensembles limit adversarial transferability</td><td>Appendix</td></tr>
+    <tr><td><strong>Operationalizing trade-off</strong></td><td>Privacy-first selection rule for disclosure decisions</td><td>§6.3</td></tr>
+  </table>
+  <div style="margin-top:1.5em; font-size:0.78em; line-height:1.8;">
+    <p><strong>Key insight:</strong> the trade-off is governed by how we measure <span style="color:var(--accent); font-weight:700;">diversity</span>.</p>
+    <p style="color:var(--muted); margin-top:0.5em;">Representing and quantifying diversity in the Rashomon set determines both the robustness gains and the privacy costs.</p>
+  </div>
+</section>
+
+<!-- SLIDE 9: Conclusions -->
+<section>
+  <h2>Conclusions</h2>
+  <div style="font-size:0.82em; line-height:2; margin-top:1em;">
+    <p>The Rashomon set is a <strong style="color:var(--accent);">policy object</strong> that organizations generate, query, and disclose.</p>
+    <p style="margin-top:1em;">Its properties matter for trustworthiness:</p>
+    <ul style="padding-left:1.2em; margin-top:0.5em; line-height:2.4;">
+      <li style="color:var(--positive);"><strong>Diversity enables robustness</strong> <span style="color:var(--text);">through model switching</span></li>
+      <li style="color:var(--negative);"><strong>Diversity amplifies leakage</strong> <span style="color:var(--text);">through complementary views of data</span></li>
+      <li style="color:var(--accent);"><strong>The trade-off is governed by diversity</strong> <span style="color:var(--text);">and how we measure it</span></li>
+    </ul>
+    <div style="margin-top:2em; padding:1em 1.5em; border:2px solid var(--accent); border-radius:6px; background:#eff6ff;">
+      <p style="font-weight:700; font-size:1.05em;">We need to carefully study set-level properties. Single-model governance is not enough.</p>
+    </div>
+  </div>
+</section>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<script>
+Reveal.initialize({
+  hash: true,
+  slideNumber: 'c/t',
+  transition: 'none',
+  transitionSpeed: 'fast',
+  pdfSeparateFragments: false,
+  width: 1280,
+  height: 720,
+  margin: 0.04,
+  center: false,
+});
+Reveal.on('ready', function() {
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false}
+    ],
+    throwOnError: false
+  });
+});
+</script>
+</body>
+</html>
